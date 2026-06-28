@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion Appartement</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏠 Gestion de Mon Appartement</h1>
+            <nav class="nav-tabs">
+                <button class="nav-btn active" data-tab="locataires">Locataires</button>
+                <button class="nav-btn" data-tab="maintenance">Entretien</button>
+                <button class="nav-btn" data-tab="finances">Finances</button>
+                <button class="nav-btn" data-tab="calendrier">Calendrier</button>
+            </nav>
+        </header>
+
+        <!-- TAB LOCATAIRES -->
+        <section id="locataires" class="tab-content active">
+            <h2>Gestion des Locataires</h2>
+            <div class="form-section">
+                <h3>Ajouter un Locataire</h3>
+                <form id="formLocataire">
+                    <input type="text" id="nomLocataire" placeholder="Nom complet" required>
+                    <input type="email" id="emailLocataire" placeholder="Email" required>
+                    <input type="tel" id="telLocataire" placeholder="Téléphone" required>
+                    <input type="date" id="dateEntreeLocataire" placeholder="Date d'entrée" required>
+                    <input type="number" id="loyerLocataire" placeholder="Montant du loyer (€)" required>
+                    <button type="submit" class="btn-primary">Ajouter</button>
+                </form>
+            </div>
+
+            <div class="list-section">
+                <h3>Liste des Locataires</h3>
+                <div id="listeLocataires" class="items-list"></div>
+            </div>
+        </section>
+
+        <!-- TAB ENTRETIEN -->
+        <section id="maintenance" class="tab-content">
+            <h2>Suivi de l'Entretien</h2>
+            <div class="form-section">
+                <h3>Ajouter une Tâche d'Entretien</h3>
+                <form id="formMaintenance">
+                    <input type="text" id="titreMaintenance" placeholder="Titre de la tâche" required>
+                    <textarea id="descriptionMaintenance" placeholder="Description" rows="3" required></textarea>
+                    <select id="prioriteMaintenance" required>
+                        <option value="">Sélectionner la priorité</option>
+                        <option value="Basse">Basse</option>
+                        <option value="Moyenne">Moyenne</option>
+                        <option value="Haute">Haute</option>
+                    </select>
+                    <input type="date" id="dateMaintenance" placeholder="Date prévue" required>
+                    <button type="submit" class="btn-primary">Ajouter</button>
+                </form>
+            </div>
+
+            <div class="list-section">
+                <h3>Tâches d'Entretien</h3>
+                <div id="listeMaintenance" class="items-list"></div>
+            </div>
+        </section>
+
+        <!-- TAB FINANCES -->
+        <section id="finances" class="tab-content">
+            <h2>Gestion Financière</h2>
+            <div class="form-section">
+                <h3>Enregistrer une Transaction</h3>
+                <form id="formFinance">
+                    <input type="text" id="titreFinance" placeholder="Description" required>
+                    <select id="typeFinance" required>
+                        <option value="">Sélectionner le type</option>
+                        <option value="Revenu">Revenu (Loyer)</option>
+                        <option value="Dépense">Dépense</option>
+                    </select>
+                    <input type="number" id="montantFinance" placeholder="Montant (€)" required>
+                    <input type="date" id="dateFinance" required>
+                    <button type="submit" class="btn-primary">Enregistrer</button>
+                </form>
+            </div>
+
+            <div class="list-section">
+                <h3>Résumé Financier</h3>
+                <div class="resume-finance">
+                    <div class="card-stat">
+                        <p class="label">Total Revenus</p>
+                        <p id="totalRevenus" class="value">0 €</p>
+                    </div>
+                    <div class="card-stat">
+                        <p class="label">Total Dépenses</p>
+                        <p id="totalDepenses" class="value">0 €</p>
+                    </div>
+                    <div class="card-stat">
+                        <p class="label">Solde Net</p>
+                        <p id="soldeNet" class="value">0 €</p>
+                    </div>
+                </div>
+
+                <h3>Historique des Transactions</h3>
+                <div id="listeFinances" class="items-list"></div>
+            </div>
+        </section>
+
+        <!-- TAB CALENDRIER -->
+        <section id="calendrier" class="tab-content">
+            <h2>Calendrier des Événements</h2>
+            <div class="form-section">
+                <h3>Ajouter un Événement</h3>
+                <form id="formCalendrier">
+                    <input type="text" id="titreCalendrier" placeholder="Titre de l'événement" required>
+                    <select id="typeCalendrier" required>
+                        <option value="">Sélectionner le type</option>
+                        <option value="Paiement">Paiement Loyer</option>
+                        <option value="Inspection">Inspection</option>
+                        <option value="Réparation">Réparation</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                    <input type="date" id="dateCalendrier" required>
+                    <textarea id="noteCalendrier" placeholder="Notes (optionnel)" rows="2"></textarea>
+                    <button type="submit" class="btn-primary">Ajouter</button>
+                </form>
+            </div>
+
+            <div class="list-section">
+                <h3>Événements à Venir</h3>
+                <div id="listeCalendrier" class="items-list"></div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
